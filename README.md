@@ -4,6 +4,17 @@
 
 Docker-based setup for **Isaac Sim (with Pegasus Simulator)** and **ROS 2 Humble** running in separate containers.
 
+## ⚠️ Why Separate Containers?
+
+Isaac Sim 5.1.0 and ROS 2 Humble **cannot coexist in the same environment** due to a Python version conflict:
+
+| Component | Base OS | Python Version |
+|---|---|---|
+| **Isaac Sim 5.1.0** | Ubuntu 22.04 | **Python 3.11** (bundled) |
+| **ROS 2 Humble** | Ubuntu 22.04 | **Python 3.10** (system default) |
+
+Installing both in a single container causes package conflicts, broken imports, and unpredictable runtime errors. **Separate containers are mandatory** to isolate each Python environment while still allowing communication via ROS 2 DDS over the shared host network (`--net=host`).
+
 ---
 
 ## Project Structure
